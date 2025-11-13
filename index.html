@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>近代日本文化史 共通テスト対策</title>
+    <!-- Tailwind CSS CDNの読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Interの使用 -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f8ff; /* Alice Blue (薄い青) に変更 */
+        }
+        .section-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        .section-card:hover {
+            transform: translateY(-2px);
+        }
+        .keyword {
+            display: inline-block;
+            background-color: #e0f2fe; /* Light blue */
+            color: #0c4a6e; /* Darker blue */
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 2px 4px 2px 0;
+            cursor: help;
+        }
+        .keyword:hover {
+            background-color: #38bdf8;
+            color: white;
+        }
+        .era-title {
+            /* グラデーションを統一（濃いめの青系） */
+            background: linear-gradient(to right, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        /* 各時代セクションを非表示にするためのクラス */
+        .content-section {
+            display: none;
+            min-height: 70vh; /* コンテンツが短い場合の視覚的な安定性のため */
+        }
+        .active-button {
+            /* アクティブボタンの色を濃いめの青に統一 */
+            background-color: #1e40af !important;
+            box-shadow: 0 0 0 3px #93c5fd, 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .quiz-container {
+            border-top: 2px solid #3b82f6;
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+        }
+        .quiz-input {
+            width: 150px;
+            padding: 4px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin: 0 4px;
+            transition: background-color 0.3s;
+        }
+        .result-box {
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .explanation-item {
+            padding: 0.75rem;
+            border-left: 4px solid;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+        }
+        .correct-exp { border-left-color: #10b981; background-color: #ecfdf5; }
+        .incorrect-exp { border-left-color: #ef4444; background-color: #fef2f2; }
+        /* エラー回数表示用のスタイル */
+        .error-count {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #71717a; /* Gray-500 */
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <header class="text-center mb-10">
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-2">近代日本文化史 共通テスト対策</h1>
+        <p class="text-xl text-gray-600">明治・大正・昭和の「流れ」と「対比」を徹底攻略！</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto">
+        
+        <!-- ナビゲーションボタン (4分割) - 全て青に統一 -->
+        <div class="mb-8 grid grid-cols-4 gap-4">
+            <button id="btn-meiji" onclick="showEraPage('meiji')" class="p-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 transition duration-150">明治</button>
+            <button id="btn-taisho" onclick="showEraPage('taisho')" class="p-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 transition duration-150">大正</button>
+            <button id="btn-showa" onclick="showEraPage('showa')" class="p-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 transition duration-150">昭和</button>
+            <button id="btn-comparison" onclick="showEraPage('comparison')" class="p-3 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 transition duration-150">横断整理</button>
+        </div>
+
+        <!-- 1. 明治の文化 (content-section) -->
+        <section id="meiji" class="content-section mb-16">
+            <div class="era-title">
+                <h2 class="text-3xl font-bold">1. 明治の文化：西洋化と国家主義の確立 </h2>
+                <p class="text-sm mt-1">テーマ: 文明開化（自由） $\leftrightarrow$ 国家統制（忠君愛国）</p>
+            </div>
+            
+            <!-- 思想・学問の変遷 -->
+            <div class="section-card mb-6">
+                <h3 class="text-2xl font-semibold text-blue-700 mb-3 border-b pb-2">🧠 思想・学問の変遷</h3>
+                <p class="mb-2">
+                    初期の<span class="keyword">文明開化</span>では、<span class="keyword">天賦人権思想</span>が流入し、自由民権運動に影響を与えた。
+                    <span class="keyword">福沢諭吉</span>は『<span class="keyword">学問のすゝめ</span>』、<span class="keyword">中村正直</span>はスマイルズの『<span class="keyword">西国立志編</span>』を翻訳。洋学者らは<span class="keyword">明六社</span>（1873年）を結成し西洋思想を普及。
+                </p>
+                <p class="mb-2">
+                    中期は条約改正のための極端な<span class="keyword">欧化政策</span>（鹿鳴館外交）に反発し、<span class="keyword">国粋主義</span>などが形成。
+                </p>
+                <p>
+                    日清戦争後、思想界は個人の利益より国家を優先する<span class="keyword">国家主義</span>が主流に。政府は<span class="keyword">戊申詔書</span>（1908年）を発布し、皇室尊重を求めた。
+                </p>
+            </div>
+            
+            <!-- 教育の整備と統制 -->
+            <div class="section-card mb-6">
+                <h3 class="text-2xl font-semibold text-blue-700 mb-3 border-b pb-2">🏫 教育の整備と統制</h3>
+                <p class="mb-2">
+                    1872年、フランスに倣った<span class="keyword">学制</span>を公布（立身出世主義を強調）。
+                </p>
+                <p class="mb-2">
+                    教育政策は次第に思想統制を強め、1890年に<span class="keyword">教育勅語</span>が発布され、忠君愛国が学校教育の基本となる。
+                </p>
+                <p>
+                    1903年には教育に対する国家統制を強化するため、<span class="keyword">国定教科書</span>の使用が義務化された。
+                </p>
+            </div>
+            
+            <!-- 文学・芸術の発展 -->
+            <div class="section-card">
+                <h3 class="text-2xl font-semibold text-blue-700 mb-3 border-b pb-2">📚 文学・芸術の発展</h3>
+                <p class="mb-2">
+                    <span class="keyword">坪内逍遙</span>が『<span class="keyword">小説神髄</span>』で写実主義を紹介し、<span class="keyword">二葉亭四迷</span>『<span class="keyword">浮雲</span>』で言文一致体を先駆的に使用。近代文学が始まる。
+                </p>
+                <p class="mb-2">
+                    日清戦争前後：<span class="keyword">ロマン主義</span>（森鷗外『舞姫』、樋口一葉『たけくらべ』）。
+                    日露戦争前後：<span class="keyword">自然主義</span>（田山花袋『蒲団』、島崎藤村『破戒』）。
+                    末期：<span class="keyword">反自然主義</span>（夏目漱石『吾輩は猫である』）。
+                </p>
+                <p class="mb-2">
+                    美術では、<span class="keyword">岡倉天心</span>や<span class="keyword">フェノロサ</span>により伝統美術復興の気運が高まり、のちに<span class="keyword">黒田清輝</span>らの<span class="keyword">白馬会</span>が西洋画（洋画）の主流を形成した。
+                </p>
+            </div>
+
+            <!-- 確認クイズ (明治) -->
+            <div class="section-card quiz-container" id="meiji-quiz-container">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4">✍️ 明治時代 確認テスト (10問)</h3>
+                <ol id="meiji-quiz-list" class="space-y-3 text-sm">
+                    <li>福沢諭吉が西洋思想を紹介した著作は『<input type="text" id="meiji-q1" class="quiz-input">』である。</li>
+                    <li>1873年、洋学者らが西洋思想普及のために結成した団体は<input type="text" id="meiji-q2" class="quiz-input">社である。</li>
+                    <li>1890年に発布され、忠君愛国を教育の基本としたものは<input type="text" id="meiji-q3" class="quiz-input">である。</li>
+                    <li>1903年以降、教育に対する国家統制強化のために使用が義務化されたのは<input type="text" id="meiji-q4" class="quiz-input">教科書である。</li>
+                    <li>坪内逍遙が『小説神髄』で提唱した文学の主義は<input type="text" id="meiji-q5" class="quiz-input">主義である。</li>
+                    <li>二葉亭四迷が先駆的に使用した文体は<input type="text" id="meiji-q6" class="quiz-input">体である。</li>
+                    <li>日露戦争前後、田山花袋や島崎藤村らが推進した文学の主義は<input type="text" id="meiji-q7" class="quiz-input">主義である。</li>
+                    <li>夏目漱石の代表作の一つは『<input type="text" id="meiji-q8" class="quiz-input">は猫である』である。</li>
+                    <li>岡倉天心と共に伝統美術の復興に努めたアメリカ人は<input type="text" id="meiji-q9" class="quiz-input">である。</li>
+                    <li>黒田清輝らが西洋画の主流を形成するために組織した団体は<input type="text" id="meiji-q10" class="quiz-input">会である。</li>
+                </ol>
+                <button onclick="checkQuiz('meiji')" class="mt-6 p-2 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition duration-150">採点する</button>
+                <div id="meiji-result-area" class="mt-4">
+                    <div id="meiji-result" class="result-box hidden"></div>
+                    <button id="meiji-toggle-exp" onclick="toggleExplanation('meiji')" class="hidden mt-3 p-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition duration-150 text-sm w-full sm:w-auto">解答と解説を見る</button>
+                    <div id="meiji-explanation-content" class="mt-4 space-y-2 hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 大正の文化 (content-section) -->
+        <section id="taisho" class="content-section mb-16">
+            <div class="era-title">
+                <h2 class="text-3xl font-bold">2. 大正の文化：個人主義と大衆文化の興隆 </h2>
+                <p class="text-sm mt-1">テーマ: 個人主義・民主主義の広がり $\leftrightarrow$ マス＝メディアによる大衆化</p>
+            </div>
+            
+            <!-- 思想・学問・文学 -->
+            <div class="section-card mb-6">
+                <h3 class="text-2xl font-semibold text-blue-700 mb-3 border-b pb-2">🧠 思想・学問・文学</h3>
+                <p class="mb-2">
+                    知識人の間で<span class="keyword">マルクス主義</span>が広がる（<span class="keyword">河上肇</span>『<span class="keyword">貧乏物語</span>』）。
+                </p>
+                <p class="mb-2">
+                    <span class="keyword">西田幾多郎</span>『<span class="keyword">善の研究</span>』で独創的な哲学。**柳田国男**が民衆（常民）研究の<span class="keyword">民俗学</span>を確立。
+                </p>
+                <p>
+                    **文学**：<span class="keyword">白樺派</span>（個人主義・人道主義）、<span class="keyword">耽美派</span>（谷崎潤一郎）、<span class="keyword">プロレタリア文学</span>（小林多喜二『蟹工船』）。
+                </p>
+            </div>
+            
+            <!-- 大衆文化の発達 -->
+            <div class="section-card">
+                <h3 class="text-2xl font-semibold text-blue-700 mb-3 border-b pb-2">📻 大衆文化の発達</h3>
+                <p class="mb-2">
+                    識字率向上と大学令（1918年）を背景に、<span class="keyword">マス＝メディア</span>が発達。新聞は100万部超。
+                </p>
+                <p class="mb-2">
+                    安価な書籍<span class="keyword">円本</span>が普及。総合雑誌（『改造』）や大衆雑誌（『<span class="keyword">キング</span>』）が人気を博す。
+                </p>
+                <p class="mb-2">
+                    1925年<span class="keyword">ラジオ放送</span>が開始。<span class="keyword">モダンボーイ（モボ）・モダンガール（モガ）</span>の出現。
+                </p>
+            </div>
+
+            <!-- 確認クイズ (大正) -->
+            <div class="section-card quiz-container" id="taisho-quiz-container">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4">✍️ 大正時代 確認テスト (10問)</h3>
+                <ol id="taisho-quiz-list" class="space-y-3 text-sm">
+                    <li>大正期に個人主義・人道主義を掲げ、志賀直哉らが活躍した文学の派は<input type="text" id="taisho-q1" class="quiz-input">派である。</li>
+                    <li>マルクス主義を紹介した河上肇の著作は『<input type="text" id="taisho-q2" class="quiz-input">物語』である。</li>
+                    <li>独創的な哲学書『善の研究』を著した人物は<input type="text" id="taisho-q3" class="quiz-input">幾多郎である。</li>
+                    <li>無名の民衆「常民」の生活史を研究する<input type="text" id="taisho-q4" class="quiz-input">学を確立したのは柳田国男である。</li>
+                    <li>安価な書籍を意味し、大衆の読書を支えた出版形式は<input type="text" id="taisho-q5" class="quiz-input">本である。</li>
+                    <li>総合雑誌『改造』や大衆雑誌『<input type="text" id="taisho-q6" class="quiz-input">』などが人気を博した。</li>
+                    <li>1925年に開始され、大衆文化の発展を加速させたメディアは<input type="text" id="taisho-q7" class="quiz-input">放送である。</li>
+                    <li>大正時代に普及した、流行の先端を行く男女はモダンボーイと<input type="text" id="taisho-q8" class="quiz-input">ガールと呼ばれる。</li>
+                    <li>谷崎潤一郎らが属し、感覚的な美しさを追求した文学の派は<input type="text" id="taisho-q9" class="quiz-input">派である。</li>
+                    <li>小林多喜二の代表作は『<input type="text" id="taisho-q10" class="quiz-input">工船』である。</li>
+                </ol>
+                <button onclick="checkQuiz('taisho')" class="mt-6 p-2 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition duration-150">採点する</button>
+                <div id="taisho-result-area" class="mt-4">
+                    <div id="taisho-result" class="result-box hidden"></div>
+                    <button id="taisho-toggle-exp" onclick="toggleExplanation('taisho')" class="hidden mt-3 p-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition duration-150 text-sm w-full sm:w-auto">解答と解説を見る</button>
+                    <div id="taisho-explanation-content" class="mt-4 space-y-2 hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 昭和の文化 (content-section) -->
+        <section id="showa" class="content-section mb-16">
+            <div class="era-title">
+                <h2 class="text-3xl font-bold">3. 昭和の文化：戦時統制と戦後復興 </h2>
+                <p class="text-sm mt-1">テーマ: 戦時統制（忠君愛国） $\leftrightarrow$ 戦後解放（消費革命、中流意識）</p>
+            </div>
+            
+            <!-- 戦時下の文化 -->
+            <div class="section-card mb-6">
+                <h3 class="text-2xl font-semibold text-blue-700 mb-3 border-b pb-2">💣 戦時下の文化（〜1945年）</h3>
+                <p class="mb-2">
+                    **文学**：プロレタリア文学は弾圧で壊滅し、<span class="keyword">戦争文学</span>（火野葦平『麦と兵隊』）が現れた。
+                </p>
+                <p>
+                    **教育統制**：1941年に小学校が<span class="keyword">国民学校</span>と改称。<span class="keyword">皇民化政策</span>（朝鮮・台湾）を推進。
+                </p>
+            </div>
+            
+            <!-- 占領期・戦後復興 -->
+            <div class="section-card mb-6">
+                <h3 class="text-2xl font-semibold text-blue-700 mb-3 border-b pb-2">🕊️ 占領期・戦後復興</h3>
+                <p class="mb-2">
+                    学術が解放され、マルクス主義が復活。考古学では<span class="keyword">岩宿遺跡・登呂遺跡</span>が発掘された。
+                </p>
+                <p class="mb-2">
+                    湯川秀樹（1949年）、朝永振一郎（1965年）が**ノーベル賞**受賞。
+                </p>
+                <p class="mb-2">
+                    法隆寺金堂壁画焼損事件（1949年）を契機に、<span class="keyword">文化財保護法</span>（1950年）が制定。
+                </p>
+                <p>
+                    文学は**GHQのプレス＝コード**により検閲を受けた（野間宏『真空地帯』、大岡昇平『俘虜記』）。「リンゴの唄」が大ヒット。
+                </p>
+            </div>
+
+            <!-- 高度経済成長期の文化 -->
+            <div class="section-card">
+                <h3 class="text-2xl font-semibold text-blue-700 mb-3 border-b pb-2">📈 高度経済成長期の文化</h3>
+                <p class="mb-2">
+                    **核家族**が増加し、<span class="keyword">消費革命</span>が起こる。
+                </p>
+                <p class="mb-2">
+                    1950年代：<span class="keyword">三種の神器</span>（白黒テレビ、洗濯機、冷蔵庫）。
+                    1960年代：<span class="keyword">3C</span>（カー、カラーテレビ、クーラー）が普及。
+                </p>
+                <p>
+                    国民の8〜9割が自らを人並みと意識する<span class="keyword">中流意識</span>が広がる。1953年に<span class="keyword">テレビ放送</span>が開始。
+                </p>
+            </div>
+
+            <!-- 確認クイズ (昭和) -->
+            <div class="section-card quiz-container" id="showa-quiz-container">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4">✍️ 昭和時代 確認テスト (10問)</h3>
+                <ol id="showa-quiz-list" class="space-y-3 text-sm">
+                    <li>戦時下、火野葦平が著した戦争文学の代表作は『<input type="text" id="showa-q1" class="quiz-input">と兵隊』である。</li>
+                    <li>1941年に小学校が改称され、国策の浸透を図った名称は<input type="text" id="showa-q2" class="quiz-input">学校である。</li>
+                    <li>1949年、日本人初のノーベル賞（物理学賞）を受賞した人物は<input type="text" id="showa-q3" class="quiz-input">秀樹である。</li>
+                    <li>法隆寺金堂壁画焼損事件を契機に1950年に制定された法律は<input type="text" id="showa-q4" class="quiz-input">保護法である。</li>
+                    <li>戦後の文学活動に大きな影響を与えたGHQによる検閲規則は<input type="text" id="showa-q5" class="quiz-input">＝コードである。</li>
+                    <li>戦後復興期の考古学において、静岡県で発見された水田跡の遺跡は<input type="text" id="showa-q6" class="quiz-input">遺跡である。</li>
+                    <li>1950年代に普及した耐久消費財「三種の神器」は、白黒テレビ、洗濯機、<input type="text" id="showa-q7" class="quiz-input">である。</li>
+                    <li>1953年に開始され、家庭への普及が加速したのは<input type="text" id="showa-q8" class="quiz-input">放送である。</li>
+                    <li>1960年代に普及した耐久消費財「3C」のうち、自家用車を表すのは<input type="text" id="showa-q9" class="quiz-input">である。</li>
+                    <li>高度経済成長期に国民の8〜9割が自分を人並みと意識するようになった社会意識を<input type="text" id="showa-q10" class="quiz-input">意識という。</li>
+                </ol>
+                <button onclick="checkQuiz('showa')" class="mt-6 p-2 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition duration-150">採点する</button>
+                <div id="showa-result-area" class="mt-4">
+                    <div id="showa-result" class="result-box hidden"></div>
+                    <button id="showa-toggle-exp" onclick="toggleExplanation('showa')" class="hidden mt-3 p-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition duration-150 text-sm w-full sm:w-auto">解答と解説を見る</button>
+                    <div id="showa-explanation-content" class="mt-4 space-y-2 hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 共通テスト対策：テーマ別横断整理 (content-section) - 青に統一 -->
+        <section id="comparison" class="content-section mb-16">
+            <div class="era-title">
+                <h2 class="text-3xl font-bold">4. 共通テスト対策：テーマ別横断整理（対比と流れ）</h2>
+                <p class="text-sm mt-1">キーワードを縦の軸で捉え、対比を明確にしましょう。</p>
+            </div>
+            <div class="section-card overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">テーマ</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">明治（国家主義へ）</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">大正（個人主義・大衆化）</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">昭和（統制 $\leftrightarrow$ 復興）</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-semibold">思想</td>
+                            <td class="px-6 py-4">天賦人権思想、国家主義</td>
+                            <td class="px-6 py-4">個人主義、マルクス主義</td>
+                            <td class="px-6 py-4">戦時統制、戦後マルクス主義復活</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-semibold">教育</td>
+                            <td class="px-6 py-4">学制、教育勅語、国定教科書</td>
+                            <td class="px-6 py-4">大学令、識字率向上</td>
+                            <td class="px-6 py-4">国民学校、文化財保護法</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-semibold">文学</td>
+                            <td class="px-6 py-4">写実主義、自然主義</td>
+                            <td class="px-6 py-4">白樺派、プロレタリア文学</td>
+                            <td class="px-6 py-4">戦争文学、戦後文学（検閲）</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-semibold">生活/メディア</td>
+                            <td class="px-6 py-4">文明開化、牛鍋、ガス灯</td>
+                            <td class="px-6 py-4">ラジオ放送、円本、モボ・モガ</td>
+                            <td class="px-6 py-4">テレビ放送、三種の神器/3C、中流意識</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 最終確認クイズ (横断整理) -->
+            <div class="section-card quiz-container" id="all-quiz-container">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4">👑 最終確認テスト：横断整理 (10問)</h3>
+                <ol id="all-quiz-list" class="space-y-3 text-sm">
+                    <li>西洋思想普及のため、明治初期に福沢諭吉らが結成した団体は<input type="text" id="all-q1" class="quiz-input">社である。</li>
+                    <li>明治末期、教育に対する国家統制を強化するために義務化されたのは<input type="text" id="all-q2" class="quiz-input">教科書である。</li>
+                    <li>大正期に個人主義・人道主義を掲げ、志賀直哉らが活躍した文学の派は<input type="text" id="all-q3" class="quiz-input">派である。</li>
+                    <li>大正末期から普及し、大衆の読書を支えた安価な出版形式は<input type="text" id="all-q4" class="quiz-input">本である。</li>
+                    <li>無名の民衆「常民」の生活史を研究する<input type="text" id="all-q5" class="quiz-input">学を確立したのは柳田国男である。</li>
+                    <li>1925年に開始され、大衆文化の発展を加速させたメディアは<input type="text" id="all-q6" class="quiz-input">放送である。</li>
+                    <li>戦時下、火野葦平が著した『<input type="text" id="all-q7" class="quiz-input">と兵隊』は、プロレタリア文学弾圧後に台頭した。</li>
+                    <li>戦後、法隆寺金堂壁画焼損事件を契機に1950年に制定された法律は<input type="text" id="all-q8" class="quiz-input">保護法である。</li>
+                    <li>1950年代に普及した耐久消費財「三種の神器」の一つは<input type="text" id="all-q9" class="quiz-input">である。</li>
+                    <li>高度経済成長期に国民の多くが自分を人並みと意識するようになった社会意識を<input type="text" id="all-q10" class="quiz-input">意識という。</li>
+                </ol>
+                <button onclick="checkQuiz('all')" class="mt-6 p-2 bg-blue-600 text-white font-bold rounded-lg shadow-md hover:bg-blue-700 transition duration-150">採点する</button>
+                <div id="all-result-area" class="mt-4">
+                    <div id="all-result" class="result-box hidden"></div>
+                    <button id="all-toggle-exp" onclick="toggleExplanation('all')" class="hidden mt-3 p-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition duration-150 text-sm w-full sm:w-auto">解答と解説を見る</button>
+                    <div id="all-explanation-content" class="mt-4 space-y-2 hidden"></div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center p-4 text-sm text-gray-500">
+        © 共通テスト対策 近代文化史
+    </footer>
+
+    <script>
+        const eraIds = ['meiji', 'taisho', 'showa', 'comparison'];
+        const localStorageKey = 'quizHistory';
+
+        // クイズ挑戦履歴を保存/取得する関数
+        function getQuizHistory() {
+            try {
+                const history = localStorage.getItem(localStorageKey);
+                return history ? JSON.parse(history) : {};
+            } catch (e) {
+                console.error("Failed to load quiz history from localStorage:", e);
+                return {};
+            }
+        }
+
+        function setQuizHistory(history) {
+            try {
+                localStorage.setItem(localStorageKey, JSON.stringify(history));
+            } catch (e) {
+                console.error("Failed to save quiz history to localStorage:", e);
+            }
+        }
+        
+        // 各時代のクイズデータ (問題、正解、解説)
+        const quizData = {
+            meiji: [
+                { q: "福沢諭吉が西洋思想を紹介した著作は『[input]』である。", a: "学問のすゝめ", exp: "天賦人権思想や実学の重要性を説き、近代日本の啓蒙に大きな影響を与えました。"},
+                { q: "1873年、洋学者らが西洋思想普及のために結成した団体は[input]社である。", a: "明六", exp: "明六社は福沢諭吉らが参加し、雑誌『明六雑誌』で啓蒙思想を広めました。"},
+                { q: "1890年に発布され、忠君愛国を教育の基本としたものは[input]である。", a: "教育勅語", exp: "教育に関する基本方針として、国家主義的な価値観を国民に浸透させました。"},
+                { q: "1903年以降、教育に対する国家統制強化のために使用が義務化されたのは[input]教科書である。", a: "国定", exp: "検定教科書から国定教科書への移行は、教育の国家統制を強化する目的で行われました。"},
+                { q: "坪内逍遙が『小説神髄』で提唱した文学の主義は[input]主義である。", a: "写実", exp: "虚偽の描写を廃し、人情や世相をありのままに描くことを主張し、近代文学の出発点となりました。"},
+                { q: "二葉亭四迷が先駆的に使用した文体は[input]体である。", a: "言文一致", exp: "『浮雲』で使用され、話し言葉と書き言葉を近づけることで、より自然な表現を可能にしました。"},
+                { q: "日露戦争前後、田山花袋や島崎藤村らが推進した文学の主義は[input]主義である。", a: "自然", exp: "人生の暗い部分や現実を、科学的な客観描写で赤裸々に描くことを目指しました。"},
+                { q: "夏目漱石の代表作の一つは『[input]は猫である』である。", a: "吾輩", exp: "漱石は自然主義に反発し、内面描写やユーモアを取り入れた反自然主義の潮流を作りました。"},
+                { q: "岡倉天心と共に伝統美術の復興に努めたアメリカ人は[input]である。", a: "フェノロサ", exp: "フェノロサは日本美術の価値を再評価し、東京美術学校（現東京藝術大学）の設立にも関わりました。"},
+                { q: "黒田清輝らが西洋画の主流を形成するために組織した団体は[input]会である。", a: "白馬", exp: "白馬会は印象派などの外光派を取り入れ、洋画の発展に貢献しました。"},
+            ],
+            taisho: [
+                { q: "大正期に個人主義・人道主義を掲げ、志賀直哉らが活躍した文学の派は[input]派である。", a: "白樺", exp: "雑誌『白樺』を中心に活動し、個性の尊重と理想主義を掲げました。"},
+                { q: "マルクス主義を紹介した河上肇の著作は『[input]物語』である。", a: "貧乏", exp: "貧困の原因を探り、社会主義的な立場から改善を訴え、当時の知識人に大きな影響を与えました。"},
+                { q: "独創的な哲学書『善の研究』を著した人物は[input]幾多郎である。", a: "西田", exp: "純粋経験の哲学を説き、日本を代表する哲学者として知られています。"},
+                { q: "無名の民衆「常民」の生活史を研究する[input]学を確立したのは柳田国男である。", a: "民俗", exp: "民衆の口承伝承や生活習俗を通して、日本の文化構造を明らかにしようとしました。"},
+                { q: "安価な書籍を意味し、大衆の読書を支えた出版形式は[input]本である。", a: "円", exp: "1冊1円の均一価格で販売され、大衆の読書熱を高めました。"},
+                { q: "総合雑誌『改造』や大衆雑誌『[input]』などが人気を博した。", a: "キング", exp: "『キング』は大正末期に創刊され、圧倒的な発行部数を誇り、大衆文化の象徴となりました。"},
+                { q: "1925年に開始され、大衆文化の発展を加速させたメディアは[input]放送である。", a: "ラジオ", exp: "家庭に音声を届け、情報や娯楽を共有することで大衆文化を飛躍的に発展させました。"},
+                { q: "大正時代に普及した、流行の先端を行く男女はモダンボーイと[input]ガールと呼ばれる。", a: "モダン", exp: "略してモボ・モガと呼ばれ、西洋的な文化やファッションを取り入れた大衆の姿です。"},
+                { q: "谷崎潤一郎らが属し、感覚的な美しさを追求した文学の派は[input]派である。", a: "耽美", exp: "文字通り「美を耽（ふけ）る」ことを追求し、唯美主義的な作風を特徴としました。"},
+                { q: "小林多喜二の代表作は『[input]工船』である。", a: "蟹", exp: "資本主義社会における労働者の悲惨な状況を描き、プロレタリア文学を代表する作品です。"},
+            ],
+            showa: [
+                { q: "戦時下、火野葦平が著した戦争文学の代表作は『[input]と兵隊』である。", a: "麦", exp: "日中戦争に従軍した自身の体験を基に、兵士の生活や戦闘を描きました。"},
+                { q: "1941年に小学校が改称され、国策の浸透を図った名称は[input]学校である。", a: "国民", exp: "臣民を育成するという目的のもと、教育全体が国家統制の下に置かれました。"},
+                { q: "1949年、日本人初のノーベル賞（物理学賞）を受賞した人物は[input]秀樹である。", a: "湯川", exp: "中間子理論を提唱し、戦後の日本の学術復興を象徴する出来事となりました。"},
+                { q: "法隆寺金堂壁画焼損事件を契機に1950年に制定された法律は[input]保護法である。", a: "文化財", exp: "日本の貴重な文化遺産を保護し、後世に伝えるための法的基盤となりました。"},
+                { q: "戦後の文学活動に大きな影響を与えたGHQによる検閲規則は[input]＝コードである。", a: "プレス", exp: "GHQの占領政策を批判する言動などが厳しく取り締まられました。"},
+                { q: "戦後復興期の考古学において、静岡県で発見された水田跡の遺跡は[input]遺跡である。", a: "登呂", exp: "弥生時代の集落と水田跡が大規模に発見され、古代の稲作の様子が明らかになりました。"},
+                { q: "1950年代に普及した耐久消費財「三種の神器」は、白黒テレビ、洗濯機、[input]である。", a: "冷蔵庫", exp: "これらは戦後の生活向上を象徴する電化製品でした。"},
+                { q: "1953年に開始され、家庭への普及が加速したのは[input]放送である。", a: "テレビ", exp: "家庭に映像と音声を届け、生活や大衆文化に革命をもたらしました。"},
+                { q: "1960年代に普及した耐久消費財「3C」のうち、自家用車を表すのは[input]である。", a: "カー", exp: "Car、Cooler（クーラー）、Color television（カラーテレビ）の頭文字です。"},
+                { q: "高度経済成長期に国民の8〜9割が自分を人並みと意識するようになった社会意識を[input]意識という。", a: "中流", exp: "経済成長の恩恵を広く国民が受け、格差が少ない社会であるという認識が広まりました。"},
+            ],
+            all: [
+                { q: "西洋思想普及のため、明治初期に福沢諭吉らが結成した団体は[input]社である。", a: "明六", exp: "【明治】福沢諭吉や西周らが参加し、西洋の知識・思想を広めました。"},
+                { q: "明治末期、教育に対する国家統制を強化するために義務化されたのは[input]教科書である。", a: "国定", exp: "【明治】1903年以降、政府が定めた教科書の使用が義務化され、忠君愛国思想の徹底が図られました。"},
+                { q: "大正期に個人主義・人道主義を掲げ、志賀直哉らが活躍した文学の派は[input]派である。", a: "白樺", exp: "【大正】個人主義的な理想を重視し、自然主義文学に反発する形で台頭しました。"},
+                { q: "大正末期から普及し、大衆の読書を支えた安価な出版形式は[input]本である。", a: "円", exp: "【大正】1冊1円の均一価格で、多くの人に書籍が行き渡るきっかけとなり、大衆文化を支えました。"},
+                { q: "無名の民衆「常民」の生活史を研究する[input]学を確立したのは柳田国男である。", a: "民俗", exp: "【大正】常民の生活や伝承を通して、日本文化の根底にあるものを探ろうとした学問です。"},
+                { q: "1925年に開始され、大衆文化の発展を加速させたメディアは[input]放送である。", a: "ラジオ", exp: "【大正】大衆に広く情報と娯楽を届け、文化の均質化、大衆化に貢献しました。"},
+                { q: "戦時下、火野葦平が著した『[input]と兵隊』は、プロレタリア文学弾圧後に台頭した。", a: "麦", exp: "【昭和】戦時体制下では、非戦的なプロレタリア文学は弾圧され、戦争を肯定的に描く文学が登場しました。"},
+                { q: "戦後、法隆寺金堂壁画焼損事件を契機に1950年に制定された法律は[input]保護法である。", a: "文化財", exp: "【昭和】戦後の文化財保護の基本となる法律で、日本の重要な文化遺産を保護するために制定されました。"},
+                { q: "1950年代に普及した耐久消費財「三種の神器」の一つは[input]である。", a: "冷蔵庫", exp: "【昭和】白黒テレビ、洗濯機、冷蔵庫の三つは、戦後の生活レベルの向上を象徴しました。"},
+                { q: "高度経済成長期に国民の多くが自分を人並みと意識するようになった社会意識を[input]意識という。", a: "中流", exp: "【昭和】所得の向上に伴い、多くの国民が自らを中流階級と認識し、社会の安定につながりました。"},
+            ]
+        };
+
+        // ページを切り替えるメイン機能
+        function showEraPage(id) {
+            eraIds.forEach(eraId => {
+                const section = document.getElementById(eraId);
+                if (section) {
+                    section.style.display = 'none';
+                }
+            });
+            const activeSection = document.getElementById(id);
+            if (activeSection) {
+                activeSection.style.display = 'block';
+            }
+            document.querySelectorAll('.mb-8 button').forEach(button => {
+                button.classList.remove('active-button');
+            });
+            const activeButton = document.getElementById(`btn-${id}`);
+            if (activeButton) {
+                activeButton.classList.add('active-button');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // クイズ採点機能 (解答解説の生成・表示ロジックを含む)
+        function checkQuiz(era) {
+            const data = quizData[era];
+            let correctCount = 0;
+            let explanationHTML = '';
+            
+            // 履歴の取得
+            const history = getQuizHistory();
+            if (!history[era]) history[era] = {};
+
+            // ユーザー入力を標準化する関数
+            const normalize = (input) => {
+                // 全角英数字を半角に、全角スペースを半角スペースに、トリミングして小文字化
+                return input.trim().toLowerCase().replace(/[\s　]+/g, '').normalize('NFKC');
+            };
+
+            data.forEach((item, index) => {
+                const qNum = index + 1;
+                const questionKey = `${era}-q${qNum}`;
+                const inputElement = document.getElementById(questionKey);
+                
+                // フォームが存在しない場合はスキップ
+                if (!inputElement) return;
+
+                const userAnswer = normalize(inputElement.value);
+                const correctAnswer = normalize(item.a);
+                const isCorrect = userAnswer === correctAnswer;
+
+                // 履歴の更新
+                if (!history[era][questionKey]) {
+                    history[era][questionKey] = { incorrect: 0, attempts: 0 };
+                }
+                
+                history[era][questionKey].attempts++;
+                
+                if (isCorrect) {
+                    correctCount++;
+                    inputElement.style.backgroundColor = '#d1fae5'; // Green for correct
+                } else {
+                    history[era][questionKey].incorrect++;
+                    inputElement.style.backgroundColor = '#fee2e2'; // Red for incorrect
+                }
+
+                // 履歴の表示文字列を生成
+                const hist = history[era][questionKey];
+                const histDisplay = `(間違えた回数: ${hist.incorrect} / 採点回数: ${hist.attempts})`;
+
+
+                // 解説HTMLの生成
+                const icon = isCorrect ? '✅' : '❌';
+                const colorClass = isCorrect ? 'correct-exp' : 'incorrect-exp';
+                // ユーザー入力を埋め込んだ質問テキストを作成
+                const questionText = item.q.replace('[input]', `<span class="font-semibold text-blue-800">${inputElement.value}</span>`);
+
+                explanationHTML += `
+                    <div class="explanation-item ${colorClass}">
+                        <p class="font-bold text-gray-800 mb-1">
+                            ${qNum}. ${icon} ${questionText}
+                            <span class="error-count">${histDisplay}</span>
+                        </p>
+                        <p class="text-sm">正解: <span class="font-extrabold text-gray-900">${item.a}</span></p>
+                        <p class="text-xs text-gray-700 mt-1">${item.exp}</p>
+                    </div>
+                `;
+            });
+            
+            // 履歴の保存
+            setQuizHistory(history);
+
+            // 結果ボックスの表示
+            const resultElement = document.getElementById(`${era}-result`);
+            resultElement.textContent = `結果: 10問中 ${correctCount}問正解です！`;
+            resultElement.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700', 'bg-yellow-100', 'text-yellow-700');
+            
+            if (correctCount >= 8) {
+                resultElement.classList.add('bg-green-100', 'text-green-700');
+            } else if (correctCount >= 5) {
+                resultElement.classList.add('bg-yellow-100', 'text-yellow-700');
+            } else {
+                resultElement.classList.add('bg-red-100', 'text-red-700');
+            }
+
+            // 解説コンテンツの更新とボタンの表示
+            const explanationContent = document.getElementById(`${era}-explanation-content`);
+            const toggleButton = document.getElementById(`${era}-toggle-exp`);
+
+            explanationContent.innerHTML = explanationHTML;
+            toggleButton.textContent = '解答と解説を見る'; // ボタンテキストをリセット
+            toggleButton.classList.remove('hidden');
+            explanationContent.classList.add('hidden'); // 採点後は非表示でリセット
+            
+            // 採点結果表示後、解説ボタンまでスクロール
+            document.getElementById(`${era}-result-area`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // 解説の表示/非表示を切り替える機能
+        function toggleExplanation(era) {
+            const content = document.getElementById(`${era}-explanation-content`);
+            const button = document.getElementById(`${era}-toggle-exp`);
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                button.textContent = '解答と解説を隠す';
+            } else {
+                content.classList.add('hidden');
+                button.textContent = '解答と解説を見る';
+            }
+        }
+
+        // キーワードにマウスオーバーした際に、簡単なヒントを表示する機能
+        document.querySelectorAll('.keyword').forEach(keyword => {
+            keyword.addEventListener('mouseenter', (e) => {
+                const text = e.target.textContent;
+                let definition = "";
+                
+                switch(text) {
+                    case '天賦人権思想': definition = '人は生まれながらに自由・平等で、幸福追求の権利をもつという思想。'; break;
+                    case '明六社': definition = '1873年、洋学者らが西洋思想普及のため組織した団体。'; break;
+                    case '教育勅語': definition = '1890年発布。忠君愛国を学校教育の基本とした。'; break;
+                    case '写実主義': definition = '坪内逍遙が提唱。人情や世相をあるがままに描く。'; break;
+                    case '白馬会': definition = '黒田清輝らが組織。西洋画（洋画）の普及に貢献。'; break;
+                    case 'マルクス主義': definition = '資本家と労働者の二極化を打破し、真の平等を目指す思想。大正期に広がる。'; break;
+                    case '民俗学': definition = '柳田国男が確立。無名の民衆「常民」の生活史を研究。'; break;
+                    case 'プロレタリア文学': definition = '社会主義の立場から労働者の姿を描いた文学。昭和初期に弾圧で壊滅。'; break;
+                    case 'ラジオ放送': definition = '1925年に開始。大衆文化の発展を牽引。'; break;
+                    case '国民学校': definition = '1941年に小学校が改称。「忠君愛国」を推進。'; break;
+                    case '文化財保護法': definition = '1950年制定。法隆寺金堂壁画焼損事件が契機。'; break;
+                    case '三種の神器': definition = '1950年代の耐久消費財（テレビ、洗濯機、冷蔵庫）。'; break;
+                    case '中流意識': definition = '高度経済成長期に国民の多くが自分は人並みと意識した社会意識。'; break;
+                    default: definition = '重要キーワード！作者名や時代をセットで覚えよう。';
+                }
+
+                e.target.title = definition;
+            });
+        });
+
+        // 初期表示: 明治のページを表示
+        window.onload = function() {
+            showEraPage('meiji');
+        };
+
+    </script>
+</body>
+</html>
